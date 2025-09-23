@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -43,4 +44,37 @@ class User extends Authenticatable
         'EmailConfirmed' => 'boolean',
         'EmailVerificationTokenExpires' => 'datetime',
     ];
+
+    /**
+     * Verificar si el usuario es administrador
+     */
+    public function isAdmin(): bool
+    {
+        return $this->Role === 'admin';
+    }
+
+    /**
+     * Verificar si el usuario está activo
+     */
+    public function isActive(): bool
+    {
+        return $this->IsActive;
+    }
+
+    /**
+     * Obtener el nombre de usuario para mostrar
+     */
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->Username ?? $this->Email;
+    }
+
+    /**
+     * Actualizar última fecha de login
+     */
+    public function updateLastLogin(): void
+    {
+        $this->LastLogin = new \DateTime();
+        $this->save();
+    }
 }
